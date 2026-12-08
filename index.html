@@ -26,7 +26,7 @@
       background-color: var(--bg);
       color: var(--text);
       height: 100vh;
-      overflow: hidden; /* Zero scroll on desktop */
+      overflow: hidden;
       display: grid;
       grid-template-rows: 58px 1fr 78px;
     }
@@ -91,7 +91,7 @@
     /* --- MAIN 3-COLUMN WORKSPACE --- */
     .workspace {
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr) 340px;
+      grid-template-columns: 290px minmax(0, 1fr) 355px;
       gap: 20px;
       padding: 12px 28px;
       min-height: 0;
@@ -103,7 +103,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -119,8 +119,8 @@
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       color: var(--cyan);
-      margin-bottom: 12px;
-      padding-bottom: 9px;
+      margin-bottom: 11px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
@@ -128,9 +128,9 @@
     .cartridge-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 3px;
     }
 
     .cartridge-list::-webkit-scrollbar { width: 4px; }
@@ -148,7 +148,7 @@
       background: rgba(20, 29, 48, 0.65);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px;
+      padding: 8px 10px;
       cursor: pointer;
       color: var(--text);
       font-family: inherit;
@@ -164,8 +164,8 @@
 
     .cartridge.active {
       border-color: var(--cyan);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(13, 19, 33, 0.96));
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.24);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(13, 19, 33, 0.96));
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
     }
 
     .cartridge.active::before {
@@ -177,27 +177,35 @@
       box-shadow: 0 0 10px var(--cyan);
     }
 
-    .cart-icon {
-      width: 46px;
-      height: 42px;
-      border-radius: 5px;
-      border: 1.5px solid rgba(255,255,255,0.22);
+    /* Cartridge art box with optional image */
+    .cart-art {
+      width: 50px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
       background-size: cover;
       background-position: center;
       flex-shrink: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.56rem;
       font-weight: 700;
-      box-shadow: inset 0 4px 0 rgba(0,0,0,0.35);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      padding: 2px;
+      text-align: center;
     }
 
     .cart-info { flex: 1; min-width: 0; }
     .cart-num { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--cyan); }
     .cart-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
       white-space: nowrap;
@@ -209,7 +217,7 @@
     .cart-tags { display: flex; gap: 5px; flex-wrap: wrap; }
     .cart-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       color: var(--muted);
       background: rgba(7, 11, 20, 0.75);
       border: 1px solid var(--border);
@@ -235,7 +243,6 @@
       min-width: 0;
     }
 
-    /* Square crop locks marquee tabs & CRT screen to exact arcade-cabinet.png coordinates */
     .cabinet-frame {
       position: relative;
       height: 100%;
@@ -256,7 +263,7 @@
       user-select: none;
     }
 
-    /* TOP MARQUEE MODE SWITCHER (PLAY GAME / WATCH REEL / INSPECT GRAYBOX) */
+    /* TOP MARQUEE MODE SWITCHER */
     .marquee-switcher {
       position: absolute;
       left: 50%;
@@ -310,7 +317,6 @@
       box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.92);
     }
 
-    /* Subtle CRT glass reflection overlay */
     .crt-screen::after {
       content: "";
       position: absolute;
@@ -402,18 +408,11 @@
       background-size: 20px 20px;
     }
 
-    .graybox-screen img {
-      max-height: 70%;
-      max-width: 88%;
-      border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-    }
-
     /* --- RIGHT COLUMN: VERTICAL DESIGN DOCUMENTATION STACK --- */
     .right-docs {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       min-height: 0;
     }
 
@@ -421,7 +420,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 15px 18px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -431,69 +430,120 @@
 
     .doc-card h3 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       color: var(--text);
       margin-bottom: 8px;
       text-transform: uppercase;
     }
 
-    .doc-card p {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      line-height: 1.48;
-      margin-bottom: 10px;
-    }
-
-    .loop-flow {
+    /* Card 1: Thumbnail + Core Loop + Compact Flow Pills */
+    .breakdown-row {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 8px;
     }
 
-    .loop-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--cyan);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .loop-arrow { color: var(--muted); font-size: 0.72rem; }
-
-    .graybox-thumbs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .gb-thumb {
-      aspect-ratio: 16 / 10;
-      border-radius: 7px;
-      background:
-        linear-gradient(rgba(56,189,248,0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56,189,248,0.07) 1px, transparent 1px),
-        #0a101f;
-      background-size: 10px 10px;
-      border: 1px solid var(--border);
+    .breakdown-thumb {
+      width: 66px;
+      height: 54px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
+      font-weight: 700;
       color: var(--cyan);
-      background-position: center;
-      text-align: center;
-      padding: 4px;
-      cursor: pointer;
-      transition: border-color 0.2s;
     }
 
-    .gb-thumb:hover { border-color: var(--cyan); }
+    .breakdown-copy {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.42;
+    }
+
+    .loop-flow {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .loop-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      background: rgba(20, 29, 48, 0.9);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 3px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .loop-pill.active-step {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .loop-arrow { color: var(--muted); font-size: 0.68rem; flex-shrink: 0; }
+
+    /* Card 2: 3 Side-by-Side Level Design Greybox Tiles */
+    .graybox-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .gb-thumb {
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(56,189,248,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.08) 1px, transparent 1px),
+        #09101f;
+      background-size: 10px 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #cbd5e1;
+      background-position: center;
+      text-align: center;
+      padding: 6px 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gb-thumb span {
+      color: var(--cyan);
+      font-size: 0.78rem;
+    }
+
+    .gb-thumb:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    /* Card 3: Systems Documentation + GDD Button */
+    .doc-card p.doc-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
 
     .gdd-cta {
       display: flex;
@@ -505,9 +555,9 @@
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #04101d;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 9px;
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
       transition: transform 0.15s, box-shadow 0.2s;
@@ -593,7 +643,7 @@
       body { height: auto; overflow-y: auto; display: block; }
       .workspace { grid-template-columns: 1fr; padding: 14px; }
       .cartridge-list { flex-direction: row; overflow-x: auto; }
-      .cartridge { min-width: 220px; }
+      .cartridge { min-width: 230px; }
       .cabinet-frame { width: 100%; max-width: 580px; height: auto; margin: 0 auto; }
       .bottom-bar { grid-template-columns: 1fr; height: auto; }
       .bottom-panel { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -627,7 +677,7 @@
     <aside class="cartridge-bay" aria-label="Game Cartridges">
       <div class="bay-header">
         <span>⚡ ACTIVE TEST RUNS</span>
-        <span id="gameCount">06 GAMES</span>
+        <span>•••</span>
       </div>
       <div class="cartridge-list" id="cartridgeList"></div>
     </aside>
@@ -654,23 +704,23 @@
       <div class="doc-card">
         <div>
           <h3>Gameplay Design Breakdown</h3>
-          <p id="coreLoopText"></p>
+          <div class="breakdown-row">
+            <div class="breakdown-thumb" id="breakdownThumb"></div>
+            <div class="breakdown-copy" id="coreLoopText"></div>
+          </div>
         </div>
         <div class="loop-flow" id="loopFlow"></div>
       </div>
 
       <div class="doc-card">
-        <div>
-          <h3>Level Design Greybox</h3>
-          <p id="grayboxNotes"></p>
-        </div>
+        <h3>Level Design Greybox</h3>
         <div class="graybox-thumbs" id="grayboxThumbs"></div>
       </div>
 
       <div class="doc-card">
         <div>
           <h3>Systems Documentation</h3>
-          <p>Full Game Design Document covering mechanics, pacing curves, UI flow, and balancing tables.</p>
+          <p class="doc-sub">Core mechanics, level pacing, UI flow, and systems tuning.</p>
         </div>
         <a id="gddLink" href="#" target="_blank" class="gdd-cta">📄 READ FULL DESIGN DOCUMENT (GDD)</a>
       </div>
@@ -700,85 +750,91 @@
 
   <script>
     // =========================================================
-    // EDIT YOUR GAMES HERE (Embed URLs, Videos, GDDs & Images)
+    // EDIT YOUR GAMES HERE
     // =========================================================
     const GAMES = [
       {
         num: "01",
+        shortArt: "KICKBACK",
         title: "Kickback Protocol",
         tags: ["Unity 2D", "Action"],
         coverBg: "linear-gradient(135deg, #1e1b4b, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_1_ID?color=060a13",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_1",
         gddUrl: "gdd/kickback-protocol-gdd.pdf",
-        coreLoop: "Use weapon recoil as both offense and vertical mobility to navigate hazards, chain aerial shots, and clear combat rooms.",
-        loopSteps: ["Recoil Jump", "Aerial Combat", "Clear Room"],
-        grayboxNotes: "Greybox-first level pacing tuned around exact jump-and-recoil arcs and crisp hit-stop feedback.",
+        coreLoop: "Core Loop: Recoil-driven aerial platforming, hazard navigation, and room-clearing combat.",
+        loopSteps: ["Recoil Jump", "Aerial Shot", "Clear Room"],
+        grayboxNotes: "Greybox-first level pacing tuned around jump-and-recoil arcs and hit-stop feedback.",
         grayboxStages: ["Zone 01", "Zone 02", "Boss Arena"]
       },
       {
         num: "02",
+        shortArt: "SANTA",
         title: "Santa Adventure",
         tags: ["Unity 2D", "Platformer"],
         coverBg: "linear-gradient(135deg, #7f1d1d, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_2_ID?color=060a13",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_2",
         gddUrl: "gdd/santa-adventure-gdd.pdf",
-        coreLoop: "Navigate winter platforming obstacles, collect presents, and time jumps across moving terrain to reach the sleigh.",
+        coreLoop: "Core Loop: Winter platforming hazards, gift collection, and timed sleigh landings.",
         loopSteps: ["Explore", "Collect Gifts", "Reach Sleigh"],
-        grayboxNotes: "Gradual difficulty curve introducing one new platforming mechanic per section with coyote time.",
+        grayboxNotes: "Gradual difficulty curve introducing one new platforming mechanic per section.",
         grayboxStages: ["Intro Map", "Mid Level", "Finale"]
       },
       {
         num: "03",
+        shortArt: "CLIMATE",
         title: "Global Climate Guardian",
         tags: ["HTML5", "Strategy"],
         coverBg: "linear-gradient(135deg, #064e3b, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_3_ID?color=060a13",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_3",
         gddUrl: "gdd/climate-guardian-gdd.pdf",
-        coreLoop: "Deploy response kits to stabilize climate events, restore key biomes, and upgrade your vessel to sustain balance.",
-        loopSteps: ["Deploy Kits", "Restore Biomes", "Upgrade"],
-        grayboxNotes: "Accessible, colorblind-friendly iconography and balanced upgrade economy across 5 restoration zones.",
+        coreLoop: "Core Loop: Deploy response kits, restore five global zones, and upgrade your vessel.",
+        loopSteps: ["Deploy Kits", "Restore Zone", "Upgrade"],
+        grayboxNotes: "Colorblind-accessible iconography and balanced upgrade economy across restoration spots.",
         grayboxStages: ["World Map", "Kit UI", "Upgrades"]
       },
       {
         num: "04",
+        shortArt: "RAMPAGE",
         title: "Bull Rampage",
         tags: ["HTML5", "Arcade"],
         coverBg: "linear-gradient(135deg, #7c2d12, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_4_ID?color=060a13",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_4",
         gddUrl: "gdd/bull-rampage-gdd.pdf",
-        coreLoop: "Charge through destructible obstacles, build combo momentum, and chain high-impact dash streaks.",
+        coreLoop: "Core Loop: Charge through barriers, build combo momentum, and chain high-impact dashes.",
         loopSteps: ["Charge", "Smash", "Combo Streak"],
-        grayboxNotes: "Tuned dash acceleration, impact screen-shake, and obstacle spacing for one-thumb mobile readability.",
+        grayboxNotes: "Tuned dash acceleration, impact feedback, and obstacle spacing for mobile readability.",
         grayboxStages: ["Arena 01", "Obstacles", "Flow"]
       },
       {
         num: "05",
+        shortArt: "NINJA",
         title: "Naptime Ninja",
         tags: ["HTML5", "Stealth"],
         coverBg: "linear-gradient(135deg, #312e81, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_5_ID?color=060a13",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_5",
         gddUrl: "gdd/naptime-ninja-gdd.pdf",
-        coreLoop: "Sneak past noise triggers and patrol cones using timed dashes to complete stealth runs undetected.",
+        coreLoop: "Core Loop: Read patrol cones, evade noise triggers, and slip through stealth checkpoints.",
         loopSteps: ["Observe", "Sneak", "Escape"],
-        grayboxNotes: "Clear sightline telegraphing and sound-radius feedback designed for instant player readability.",
+        grayboxNotes: "Clear sightline telegraphing and sound-radius cues for instant player decisions.",
         grayboxStages: ["Patrols", "Sightlines", "Layout"]
       },
       {
         num: "06",
+        shortArt: "SPOON AIR",
         title: "Spoon Airplane",
         tags: ["HTML5", "Casual"],
         coverBg: "linear-gradient(135deg, #0c4a6e, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_6_ID?color=060a13",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_6",
         gddUrl: "gdd/spoon-airplane-gdd.pdf",
-        coreLoop: "Guide the gliding spoon through playful obstacle rings, collect boosts, and land clean target streaks.",
+        coreLoop: "Core Loop: Glide through obstacle rings, grab speed boosts, and land clean target runs.",
         loopSteps: ["Glide", "Collect", "Land Target"],
-        grayboxNotes: "Accessible touch flight physics with forgiving hitboxes and escalating ring rhythms.",
+        grayboxNotes: "Forgiving flight physics and escalating ring rhythms tuned for quick sessions.",
         grayboxStages: ["Flight Path", "Rings", "Tuning"]
       }
     ];
@@ -787,10 +843,9 @@
     let activeMode = "play";
 
     function renderCartridges() {
-      document.getElementById("gameCount").textContent = `${String(GAMES.length).padStart(2, "0")} GAMES`;
       document.getElementById("cartridgeList").innerHTML = GAMES.map((g, i) => `
         <button class="cartridge ${i === activeIndex ? "active" : ""}" onclick="selectGame(${i})">
-          <div class="cart-icon" style="background:${g.coverBg}">[${g.num}]</div>
+          <div class="cart-art" style="background:${g.coverBg}">${g.shortArt}</div>
           <div class="cart-info">
             <div class="cart-num">[${g.num}]</div>
             <div class="cart-title">${g.title}</div>
@@ -808,7 +863,6 @@
       const screen = document.getElementById("arcadeScreen");
 
       if (activeMode === "play") {
-        // Click-to-load: unloads any active iframe when switching games or tabs
         screen.innerHTML = `
           <div class="screen-overlay" style="background:${g.coverBg}">
             <div class="screen-game-title">${g.title}</div>
@@ -838,14 +892,24 @@
 
     function renderDetails() {
       const g = GAMES[activeIndex];
+      const thumb = document.getElementById("breakdownThumb");
+      thumb.style.background = g.coverBg;
+      thumb.textContent = `[${g.num}]`;
+
       document.getElementById("coreLoopText").textContent = g.coreLoop;
       document.getElementById("loopFlow").innerHTML = g.loopSteps
-        .map(step => `<span class="loop-pill">${step}</span>`)
+        .map((step, idx) => `<span class="loop-pill ${idx === 0 ? "active-step" : ""}">${step}</span>`)
         .join(`<span class="loop-arrow">→</span>`);
-      document.getElementById("grayboxNotes").textContent = g.grayboxNotes;
+
       document.getElementById("grayboxThumbs").innerHTML = g.grayboxStages
-        .map(label => `<div class="gb-thumb" onclick="setMode('graybox')">${label}</div>`)
+        .map((label, idx) => `
+          <div class="gb-thumb" onclick="setMode('graybox')">
+            <span>0${idx + 1}</span>
+            <div>${label}</div>
+          </div>
+        `)
         .join("");
+
       document.getElementById("gddLink").href = g.gddUrl;
     }
 
@@ -876,7 +940,6 @@
       setTimeout(() => el.classList.remove("highlight"), 1400);
     }
 
-    // Initialize first game
     selectGame(0);
   </script>
 </body>
