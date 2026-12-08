@@ -9,79 +9,73 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e17;
-      --panel: rgba(13, 19, 33, 0.88);
-      --panel-solid: #0d1321;
+      --bg: #070b14;
+      --panel: rgba(13, 19, 33, 0.9);
+      --panel-light: #141e33;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.4);
-      --border: rgba(148, 163, 184, 0.2);
-      --nav-h: 64px;
+      --cyan-glow: rgba(56, 189, 248, 0.45);
+      --border: rgba(148, 163, 184, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
+      height: 100vh;
+      overflow: hidden; /* ZERO SCROLL ON DESKTOP */
+      display: grid;
+      grid-template-rows: 56px 1fr 84px;
     }
 
     /* --- TOP NAVIGATION --- */
     header {
-      position: sticky;
-      top: 0;
-      height: var(--nav-h);
-      background: rgba(11, 14, 23, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 13, 24, 0.94);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 36px;
-      z-index: 1000;
+      padding: 0 28px;
+      z-index: 100;
     }
 
     .brand {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
     }
 
-    .brand span {
-      color: var(--cyan);
-      font-weight: 600;
-    }
+    .brand span { color: var(--cyan); font-weight: 600; }
 
     .top-nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
     .top-nav a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
+      cursor: pointer;
       transition: color 0.2s;
     }
 
     .top-nav a:hover { color: var(--text); }
 
     .btn-resume {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border: 1px solid var(--cyan);
-      border-radius: 8px;
+      border-radius: 7px;
       color: var(--cyan) !important;
       background: rgba(56, 189, 248, 0.1);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
       transition: all 0.2s !important;
     }
 
@@ -90,37 +84,25 @@
       color: #070b14 !important;
     }
 
-    /* --- MAIN ARCADE STAGE (MATCHES 3D CABINET IMAGE) --- */
-    .stage-wrapper {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 24px 56px;
+    /* --- MAIN 3-COLUMN WORKSPACE --- */
+    .workspace {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 315px;
+      gap: 18px;
+      padding: 12px 24px;
+      min-height: 0; /* Allows grid children to fit 100% height */
+      align-items: stretch;
     }
 
-    .arcade-hero {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: url('arcade-cabinet.png') center center / cover no-repeat;
-      border-radius: 0 0 18px 18px;
-      overflow: hidden;
-      margin-bottom: -48px; /* Overlaps bottom cards slightly like mockup */
-    }
-
-    /* --- LEFT FLOATING CARTRIDGE BAY --- */
+    /* --- LEFT COLUMN: EXPANDED GAME CARTRIDGE LIST --- */
     .cartridge-bay {
-      position: absolute;
-      left: 2.2%;
-      top: 14%;
-      width: 24%;
-      max-width: 310px;
       background: var(--panel);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      z-index: 20;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
 
     .bay-header {
@@ -128,18 +110,28 @@
       align-items: center;
       justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       color: var(--cyan);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .cartridge-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .cartridge-list::-webkit-scrollbar { width: 4px; }
+    .cartridge-list::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 99px;
     }
 
     .cartridge {
@@ -148,43 +140,43 @@
       gap: 10px;
       width: 100%;
       text-align: left;
-      background: rgba(20, 29, 48, 0.7);
+      background: rgba(20, 29, 48, 0.65);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 8px 10px;
       cursor: pointer;
       color: var(--text);
       font-family: inherit;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       position: relative;
+      flex-shrink: 0;
     }
 
     .cartridge:hover {
       border-color: rgba(56, 189, 248, 0.5);
-      transform: translateX(3px);
+      transform: translateX(2px);
     }
 
     .cartridge.active {
       border-color: var(--cyan);
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(13, 19, 33, 0.95));
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
     }
 
     .cartridge.active::before {
       content: "";
       position: absolute;
-      left: -1px; top: 15%; bottom: 15%;
+      left: -1px; top: 16%; bottom: 16%;
       width: 3px;
       background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
     }
 
-    /* Retro Cartridge Shape */
     .cart-icon {
-      width: 48px;
-      height: 44px;
-      border-radius: 5px 5px 3px 3px;
-      border: 2px solid rgba(255,255,255,0.2);
+      width: 40px;
+      height: 36px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,0.2);
       background-size: cover;
       background-position: center;
       flex-shrink: 0;
@@ -192,27 +184,26 @@
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      box-shadow: inset 0 4px 0 rgba(0,0,0,0.35);
     }
 
     .cart-info { flex: 1; min-width: 0; }
-    .cart-num { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--cyan); }
+    .cart-num { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--cyan); }
     .cart-title {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin: 1px 0 4px;
+      margin: 1px 0 3px;
     }
 
     .cart-tags { display: flex; gap: 4px; flex-wrap: wrap; }
     .cart-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       color: var(--muted);
       background: rgba(7, 11, 20, 0.75);
       border: 1px solid var(--border);
@@ -220,18 +211,49 @@
       border-radius: 4px;
     }
 
-    /* --- LIVE CRT SCREEN LOCKED INSIDE THE 3D CABINET --- */
+    /* --- CENTER COLUMN: ZOOMED-IN 3D ARCADE CABINET --- */
+    .cabinet-column {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+    }
+
+    /* Fixed 1:1 crop locks screen, joysticks & buttons to exact cabinet pixels */
+    .cabinet-frame {
+      position: relative;
+      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .cabinet-bg {
+      position: absolute;
+      height: 112%;
+      width: auto;
+      left: 50%;
+      top: -5%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* LIVE CRT SCREEN LOCKED INSIDE ZOOMED CABINET */
     .crt-screen {
       position: absolute;
-      left: 33.7%;
-      top: 28.2%;
-      width: 32.6%;
-      height: 36.2%;
+      left: 17.6%;
+      top: 26.5%;
+      width: 64.8%;
+      height: 40.3%;
       border-radius: 16px / 22px;
       overflow: hidden;
       background: #050810;
       z-index: 10;
-      box-shadow: inset 0 0 28px rgba(0,0,0,0.85);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.9);
     }
 
     .screen-overlay {
@@ -252,14 +274,14 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(13, 19, 33, 0.45), rgba(5, 8, 16, 0.88));
+      background: radial-gradient(circle, rgba(13, 19, 33, 0.45), rgba(5, 8, 16, 0.9));
       z-index: 1;
     }
 
     .screen-overlay > * { position: relative; z-index: 2; }
 
     .screen-game-title {
-      font-size: clamp(1rem, 1.8vw, 1.6rem);
+      font-size: clamp(1rem, 1.8vw, 1.65rem);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -270,9 +292,9 @@
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #04101d;
       border: none;
-      padding: 10px 20px;
+      padding: 10px 22px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.68rem, 0.9vw, 0.86rem);
+      font-size: clamp(0.68rem, 0.9vw, 0.85rem);
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
@@ -282,7 +304,7 @@
 
     .press-start-btn:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 34px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.85);
     }
 
     .screen-sub {
@@ -314,51 +336,135 @@
       background-size: 20px 20px;
     }
 
-    /* --- RIGHT FLOATING ENGINEERING SPECS BADGE --- */
-    .specs-badge {
+    /* --- ANIMATED JOYSTICKS & PRESSING ARCADE BUTTONS --- */
+    .joy-anim {
       position: absolute;
-      right: 11%;
-      top: 26%;
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
-      padding: 12px 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
-      z-index: 20;
-      max-width: 240px;
+      width: 5.2%;
+      height: 8.5%;
+      z-index: 15;
+      transform-origin: 50% 88%;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
-    .specs-badge small {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-      margin-bottom: 3px;
+    .joy-left {
+      left: 15.8%;
+      top: 66.8%;
+      animation: joyWobbleLeft 4.2s ease-in-out infinite;
     }
 
-    .specs-badge span {
-      font-size: 0.8rem;
-      color: #e2e8f0;
-      font-weight: 600;
+    .joy-right {
+      left: 61.1%;
+      top: 66.8%;
+      animation: joyWobbleRight 4.8s ease-in-out infinite;
     }
 
-    /* --- MODE SWITCHER OVERLAY ON CABINET DECK --- */
+    .joy-stick {
+      position: absolute;
+      left: 50%;
+      bottom: 8%;
+      width: 18%;
+      height: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #64748b, #e2e8f0, #475569);
+      border-radius: 3px;
+    }
+
+    .joy-ball {
+      position: absolute;
+      left: 50%;
+      top: 4%;
+      width: 86%;
+      aspect-ratio: 1 / 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+    }
+
+    .joy-left .joy-ball {
+      background: radial-gradient(circle at 35% 30%, #fbcfe8, #ec4899 55%, #831843);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.65);
+    }
+
+    .joy-right .joy-ball {
+      background: radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 55%, #0369a1);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+    }
+
+    @keyframes joyWobbleLeft {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      18% { transform: rotate(-16deg) translate(-2px, 1px); }
+      36% { transform: rotate(14deg) translate(2px, 0px); }
+      54% { transform: rotate(-10deg) translate(-1px, 2px); }
+      72% { transform: rotate(12deg) translate(1px, -1px); }
+    }
+
+    @keyframes joyWobbleRight {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      22% { transform: rotate(15deg) translate(2px, 1px); }
+      45% { transform: rotate(-14deg) translate(-2px, 0px); }
+      68% { transform: rotate(10deg) translate(1px, 2px); }
+    }
+
+    /* Animated Pressing Arcade Buttons */
+    .btn-cluster {
+      position: absolute;
+      top: 72.2%;
+      width: 15.5%;
+      height: 6.2%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 10% 8%;
+      z-index: 15;
+    }
+
+    .btn-cluster-left { left: 25.4%; }
+    .btn-cluster-right { left: 70.6%; }
+
+    .arc-cap {
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+      position: relative;
+      transition: transform 0.08s ease;
+    }
+
+    .arc-cap.purple {
+      background: radial-gradient(circle at 35% 30%, #e9d5ff, #a855f7 60%, #581c87);
+      box-shadow: 0 3px 0 #3b0764, 0 0 10px rgba(168, 85, 247, 0.5);
+    }
+
+    .arc-cap.amber {
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 60%, #92400e);
+      box-shadow: 0 3px 0 #78350f, 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .arc-cap.cyan {
+      background: radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 60%, #0369a1);
+      box-shadow: 0 3px 0 #0c4a6e, 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .arc-cap.pressed, .arc-cap:active {
+      transform: translateY(3px) scale(0.94);
+      filter: brightness(1.35);
+      box-shadow: 0 0 0 transparent, 0 0 16px #fff;
+    }
+
+    /* MODE SWITCHER ON CABINET FRONT PANEL */
     .mode-switcher {
       position: absolute;
       left: 50%;
-      top: 79%;
+      top: 84.5%;
       transform: translateX(-50%);
       display: inline-flex;
-      background: rgba(9, 14, 26, 0.92);
+      background: rgba(9, 14, 26, 0.94);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 10px;
       padding: 4px;
       gap: 4px;
-      z-index: 25;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+      z-index: 20;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
     }
 
     .mode-btn {
@@ -366,9 +472,9 @@
       border: none;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
@@ -377,167 +483,188 @@
 
     .mode-btn:hover { color: var(--text); }
     .mode-btn.active {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
-    /* --- BOTTOM 3-COLUMN DOCUMENTATION CARDS --- */
-    .bottom-cards {
-      position: relative;
-      z-index: 30;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 36px;
+    /* --- RIGHT COLUMN: VERTICAL DESIGN DOCUMENTATION STACK --- */
+    .right-docs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
     }
 
     .doc-card {
       background: var(--panel);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
+      border-radius: 13px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      flex: 1;
+      min-height: 0;
     }
 
     .doc-card h3 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
-      color: var(--text);
-      margin-bottom: 10px;
+      color: var(--cyan);
+      margin-bottom: 6px;
       text-transform: uppercase;
     }
 
     .doc-card p {
-      font-size: 0.88rem;
+      font-size: 0.81rem;
       color: #cbd5e1;
-      line-height: 1.55;
-      margin-bottom: 14px;
+      line-height: 1.48;
+      margin-bottom: 10px;
     }
 
-    .loop-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .loop-flow { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .loop-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--cyan);
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 3px 7px;
+      border-radius: 5px;
     }
-    .loop-arrow { color: var(--muted); font-size: 0.78rem; }
+    .loop-arrow { color: var(--muted); font-size: 0.7rem; }
 
     .graybox-thumbs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
     .gb-thumb {
       aspect-ratio: 4 / 3;
-      border-radius: 8px;
+      border-radius: 7px;
       background: #0a101f;
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       color: var(--muted);
-      background-size: cover;
-      background-position: center;
       text-align: center;
-      padding: 4px;
+      padding: 3px;
     }
 
     .gdd-cta {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
       text-decoration: none;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #04101d;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 13px 16px;
-      border-radius: 10px;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.3);
-      transition: transform 0.16s, box-shadow 0.2s;
+      padding: 11px 12px;
+      border-radius: 9px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+      transition: transform 0.15s, box-shadow 0.2s;
     }
 
     .gdd-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 32px rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
     }
 
-    /* --- ABOUT & CONTACT --- */
-    .footer-grid {
+    /* --- BOTTOM BAR: ABOUT ME & CONTACT --- */
+    .bottom-bar {
+      background: rgba(11, 16, 29, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 24px;
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: center;
     }
 
-    .info-card {
-      background: var(--panel);
+    .bottom-panel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(20, 29, 48, 0.45);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      scroll-margin-top: calc(var(--nav-h) + 20px);
+      border-radius: 10px;
+      padding: 10px 16px;
+      height: 100%;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
 
-    .info-card h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--cyan); }
-    .info-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+    .bottom-panel.highlight {
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
 
-    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .bottom-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+    }
+
+    .bottom-text {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .contact-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .contact-links a {
       text-decoration: none;
       color: var(--text);
-      background: #141d30;
+      background: var(--panel-light);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.78rem;
       font-weight: 600;
       transition: all 0.2s;
     }
-    .contact-links a:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    /* --- TABLET & MOBILE FALLBACK --- */
-    @media (max-width: 1024px) {
-      .arcade-hero {
-        aspect-ratio: auto;
-        background: none;
-        margin-bottom: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding-top: 16px;
-      }
-      .cartridge-bay, .crt-screen, .specs-badge, .mode-switcher {
-        position: static;
-        transform: none;
-        width: 100%;
-        max-width: 100%;
-      }
+    .contact-links a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* --- MOBILE / TABLET RESPONSIVE FALLBACK --- */
+    @media (max-width: 1080px) {
+      body { height: auto; overflow-y: auto; display: block; }
+      .workspace { grid-template-columns: 1fr; padding: 14px; }
       .cartridge-list { flex-direction: row; overflow-x: auto; }
-      .cartridge { min-width: 220px; }
-      .crt-screen { aspect-ratio: 16 / 9; height: auto; border: 2px solid #2b3a59; }
-      .mode-switcher { justify-content: center; }
-      .bottom-cards, .footer-grid { grid-template-columns: 1fr; }
+      .cartridge { min-width: 210px; }
+      .cabinet-frame { width: 100%; max-width: 560px; height: auto; }
+      .bottom-bar { grid-template-columns: 1fr; height: auto; }
+      .bottom-panel { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .bottom-label { border-right: none; padding-right: 0; }
     }
 
     @media (max-width: 640px) {
-      header { padding: 0 16px; }
+      header { padding: 0 14px; }
       .top-nav a:not(.btn-resume) { display: none; }
-      .stage-wrapper { padding: 0 14px 48px; }
     }
   </style>
 </head>
@@ -547,48 +674,75 @@
   <header>
     <a href="#" class="brand">Raj Kanjariya <span>// Game Designer</span></a>
     <nav class="top-nav">
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a onclick="highlightBottom('aboutPanel')">About</a>
+      <a onclick="highlightBottom('contactPanel')">Contact</a>
       <a href="https://yourusername.itch.io" target="_blank">Itch.io</a>
       <a href="https://github.com/RajkanjariyaPortfolio" target="_blank">GitHub</a>
       <a href="resume.pdf" target="_blank" class="btn-resume">Download Resume (PDF)</a>
     </nav>
   </header>
 
-  <main class="stage-wrapper">
+  <!-- MAIN 3-COLUMN WORKSPACE (FITS SINGLE SCREEN) -->
+  <main class="workspace">
 
-    <!-- 3D ARCADE CABINET HERO STAGE -->
-    <section class="arcade-hero">
+    <!-- LEFT: EXPANDED ACTIVE TEST RUNS -->
+    <aside class="cartridge-bay" aria-label="Game Cartridges">
+      <div class="bay-header">
+        <span>⚡ ACTIVE TEST RUNS</span>
+        <span id="gameCount">06 GAMES</span>
+      </div>
+      <div class="cartridge-list" id="cartridgeList"></div>
+    </aside>
 
-      <!-- LEFT: ACTIVE TEST RUNS (CARTRIDGE BAY) -->
-      <aside class="cartridge-bay" aria-label="Game Cartridges">
-        <div class="bay-header">
-          <span>⚡ ACTIVE TEST RUNS</span>
-          <span>•••</span>
+    <!-- CENTER: ZOOMED-IN 3D ARCADE CABINET -->
+    <section class="cabinet-column">
+      <div class="cabinet-frame">
+        <img src="arcade-cabinet.png" alt="Virtual Arcade Cabinet" class="cabinet-bg" />
+
+        <!-- LIVE CRT SCREEN -->
+        <div class="crt-screen" id="arcadeScreen"></div>
+
+        <!-- ANIMATED JOYSTICKS -->
+        <div class="joy-anim joy-left" id="joyLeft" title="Interactive Joystick">
+          <div class="joy-stick"></div>
+          <div class="joy-ball"></div>
         </div>
-        <div class="cartridge-list" id="cartridgeList"></div>
-      </aside>
+        <div class="joy-anim joy-right" id="joyRight" title="Interactive Joystick">
+          <div class="joy-stick"></div>
+          <div class="joy-ball"></div>
+        </div>
 
-      <!-- CENTER: LIVE CRT SCREEN INSIDE THE 3D CABINET -->
-      <div class="crt-screen" id="arcadeScreen"></div>
+        <!-- ANIMATED PRESSING BUTTONS (LEFT DECK) -->
+        <div class="btn-cluster btn-cluster-left">
+          <button class="arc-cap purple" aria-label="Arcade Button"></button>
+          <button class="arc-cap amber" aria-label="Arcade Button"></button>
+          <button class="arc-cap cyan" aria-label="Arcade Button"></button>
+          <button class="arc-cap purple" aria-label="Arcade Button"></button>
+          <button class="arc-cap amber" aria-label="Arcade Button"></button>
+          <button class="arc-cap cyan" aria-label="Arcade Button"></button>
+        </div>
 
-      <!-- RIGHT: FLOATING ENGINEERING SPECS -->
-      <div class="specs-badge">
-        <small>ENGINEERING SPECS:</small>
-        <span id="specsText">Unity 2D • Action Platformer • Solo Dev</span>
+        <!-- ANIMATED PRESSING BUTTONS (RIGHT DECK) -->
+        <div class="btn-cluster btn-cluster-right">
+          <button class="arc-cap purple" aria-label="Arcade Button"></button>
+          <button class="arc-cap amber" aria-label="Arcade Button"></button>
+          <button class="arc-cap cyan" aria-label="Arcade Button"></button>
+          <button class="arc-cap purple" aria-label="Arcade Button"></button>
+          <button class="arc-cap amber" aria-label="Arcade Button"></button>
+          <button class="arc-cap cyan" aria-label="Arcade Button"></button>
+        </div>
+
+        <!-- MODE SWITCHER -->
+        <div class="mode-switcher">
+          <button class="mode-btn active" data-mode="play" onclick="setMode('play')">🎮 Play Game</button>
+          <button class="mode-btn" data-mode="video" onclick="setMode('video')">🎬 Watch Reel</button>
+          <button class="mode-btn" data-mode="graybox" onclick="setMode('graybox')">📐 Graybox</button>
+        </div>
       </div>
-
-      <!-- CONTROL DECK MODE SWITCHER -->
-      <div class="mode-switcher">
-        <button class="mode-btn active" data-mode="play" onclick="setMode('play')">🎮 Play Game</button>
-        <button class="mode-btn" data-mode="video" onclick="setMode('video')">🎬 Watch Reel</button>
-        <button class="mode-btn" data-mode="graybox" onclick="setMode('graybox')">📐 Inspect Graybox</button>
-      </div>
-
     </section>
 
-    <!-- BOTTOM 3-COLUMN DOCUMENTATION CARDS -->
-    <section class="bottom-cards">
+    <!-- RIGHT: VERTICAL DESIGN DOCUMENTATION STACK -->
+    <aside class="right-docs">
       <div class="doc-card">
         <div>
           <h3>Gameplay Design Breakdown</h3>
@@ -608,56 +762,56 @@
       <div class="doc-card">
         <div>
           <h3>Systems Documentation</h3>
-          <p>Full Game Design Document covering mechanics, pacing curves, UI wireframes, and balancing tables.</p>
+          <p>Complete Game Design Document covering mechanics, pacing curves, UI flow, and balancing tables.</p>
         </div>
         <a id="gddLink" href="#" target="_blank" class="gdd-cta">📄 READ FULL DESIGN DOCUMENT (GDD)</a>
       </div>
-    </section>
-
-    <!-- ABOUT & CONTACT -->
-    <section class="footer-grid">
-      <div id="about" class="info-card">
-        <h2>About Me</h2>
-        <p>
-          Game Designer specializing in 2D/3D gameplay systems, level grayboxing, GDD documentation, and rapid prototyping in Unity and Unreal Engine 5. I focus on crisp player feedback, accessible controls, and iterative playtesting.
-        </p>
-      </div>
-
-      <div id="contact" class="info-card">
-        <h2>Contact</h2>
-        <p>Open to Game Designer roles and studio collaborations.</p>
-        <div class="contact-links">
-          <a href="mailto:your.email@example.com">✉️ Email</a>
-          <a href="https://linkedin.com/in/yourprofile" target="_blank">💼 LinkedIn</a>
-          <a href="https://yourusername.itch.io" target="_blank">🎮 itch.io</a>
-          <a href="https://github.com/RajkanjariyaPortfolio" target="_blank">💻 GitHub</a>
-        </div>
-      </div>
-    </section>
+    </aside>
 
   </main>
 
+  <!-- BOTTOM BAR: ABOUT ME & CONTACT -->
+  <footer class="bottom-bar">
+    <div id="aboutPanel" class="bottom-panel">
+      <div class="bottom-label">About Me</div>
+      <div class="bottom-text">
+        Game Designer specializing in 2D/3D gameplay systems, level grayboxing, GDDs, and rapid prototyping in Unity &amp; Unreal Engine 5—focused on crisp game feel and accessible controls.
+      </div>
+    </div>
+
+    <div id="contactPanel" class="bottom-panel">
+      <div class="bottom-label">Contact</div>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com">✉️ Email</a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank">💼 LinkedIn</a>
+        <a href="https://yourusername.itch.io" target="_blank">🎮 itch.io</a>
+        <a href="https://github.com/RajkanjariyaPortfolio" target="_blank">💻 GitHub</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    // =========================================================
+    // EDIT YOUR GAMES HERE
+    // =========================================================
     const GAMES = [
       {
         num: "01",
         title: "Kickback Protocol",
         tags: ["Unity 2D", "Action"],
-        specs: "Unity 2D • Action Platformer • Solo Dev",
         coverBg: "linear-gradient(135deg, #1e1b4b, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_1_ID?color=050810",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_1",
         gddUrl: "gdd/kickback-protocol-gdd.pdf",
         coreLoop: "Use weapon recoil as both offense and vertical mobility to navigate hazards, chain aerial shots, and clear combat rooms.",
-        loopSteps: ["Recoil Jump", "Aerial Combat", "Hazard Clear"],
-        grayboxNotes: "Greybox-first level pacing tuned around exact jump-and-recoil arcs and hit-stop feedback.",
+        loopSteps: ["Recoil Jump", "Aerial Combat", "Clear Room"],
+        grayboxNotes: "Greybox-first level pacing tuned around exact jump-and-recoil arcs and crisp hit-stop feedback.",
         grayboxImages: ["Zone 01", "Zone 02", "Boss Arena"]
       },
       {
         num: "02",
         title: "Santa Adventure",
         tags: ["Unity 2D", "Platformer"],
-        specs: "Unity 2D • Platformer • Level Design",
         coverBg: "linear-gradient(135deg, #7f1d1d, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_2_ID?color=050810",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_2",
@@ -671,15 +825,53 @@
         num: "03",
         title: "Global Climate Guardian",
         tags: ["HTML5", "Strategy"],
-        specs: "HTML5 / Web • Systems Design • Solo Dev",
         coverBg: "linear-gradient(135deg, #064e3b, #0f172a)",
         embedUrl: "https://itch.io/embed-upload/YOUR_GAME_3_ID?color=050810",
         videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_3",
         gddUrl: "gdd/climate-guardian-gdd.pdf",
         coreLoop: "Deploy response kits to stabilize climate events, restore key biomes, and upgrade your vessel to sustain balance.",
-        loopSteps: ["Deploy Kits", "Restore Biomes", "Upgrade Ship"],
+        loopSteps: ["Deploy Kits", "Restore Biomes", "Upgrade"],
         grayboxNotes: "Accessible, colorblind-friendly iconography and balanced upgrade economy across 5 restoration zones.",
         grayboxImages: ["World Map", "Kit UI", "Upgrades"]
+      },
+      {
+        num: "04",
+        title: "Bull Rampage",
+        tags: ["HTML5", "Arcade"],
+        coverBg: "linear-gradient(135deg, #7c2d12, #0f172a)",
+        embedUrl: "https://itch.io/embed-upload/YOUR_GAME_4_ID?color=050810",
+        videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_4",
+        gddUrl: "gdd/bull-rampage-gdd.pdf",
+        coreLoop: "Charge through destructible obstacles, build combo momentum, and chain high-impact dash streaks.",
+        loopSteps: ["Charge", "Smash", "Combo Streak"],
+        grayboxNotes: "Tuned dash acceleration, impact screen-shake, and obstacle spacing for one-thumb mobile readability.",
+        grayboxImages: ["Arena 01", "Obstacles", "Flow"]
+      },
+      {
+        num: "05",
+        title: "Naptime Ninja",
+        tags: ["HTML5", "Stealth"],
+        coverBg: "linear-gradient(135deg, #312e81, #0f172a)",
+        embedUrl: "https://itch.io/embed-upload/YOUR_GAME_5_ID?color=050810",
+        videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_5",
+        gddUrl: "gdd/naptime-ninja-gdd.pdf",
+        coreLoop: "Sneak past noise triggers and patrol cones using timed dashes to complete stealth runs undetected.",
+        loopSteps: ["Observe", "Sneak", "Escape"],
+        grayboxNotes: "Clear sightline telegraphing and sound-radius feedback designed for instant player readability.",
+        grayboxImages: ["Patrols", "Sightlines", "Layout"]
+      },
+      {
+        num: "06",
+        title: "Spoon Airplane",
+        tags: ["HTML5", "Casual"],
+        coverBg: "linear-gradient(135deg, #0c4a6e, #0f172a)",
+        embedUrl: "https://itch.io/embed-upload/YOUR_GAME_6_ID?color=050810",
+        videoUrl: "https://www.youtube.com/embed/YOUR_YOUTUBE_ID_6",
+        gddUrl: "gdd/spoon-airplane-gdd.pdf",
+        coreLoop: "Guide the gliding spoon through playful obstacle rings, collect boosts, and land clean target streaks.",
+        loopSteps: ["Glide", "Collect", "Land Target"],
+        grayboxNotes: "Accessible touch flight physics with forgiving hitboxes and escalating ring rhythms.",
+        grayboxImages: ["Flight Path", "Rings", "Tuning"]
       }
     ];
 
@@ -687,8 +879,8 @@
     let activeMode = "play";
 
     function renderCartridges() {
-      const list = document.getElementById("cartridgeList");
-      list.innerHTML = GAMES.map((g, i) => `
+      document.getElementById("gameCount").textContent = `${String(GAMES.length).padStart(2, "0")} GAMES`;
+      document.getElementById("cartridgeList").innerHTML = GAMES.map((g, i) => `
         <button class="cartridge ${i === activeIndex ? "active" : ""}" onclick="selectGame(${i})">
           <div class="cart-icon" style="background:${g.coverBg}">[${g.num}]</div>
           <div class="cart-info">
@@ -719,8 +911,8 @@
       } else if (activeMode === "graybox") {
         screen.innerHTML = `
           <div class="graybox-screen">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#38bdf8;">GRAYBOX // ${g.title}</div>
-            <p style="color:#cbd5e1;font-size:0.8rem;max-width:90%;">${g.grayboxNotes}</p>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#38bdf8;">GRAYBOX // ${g.title}</div>
+            <p style="color:#cbd5e1;font-size:0.82rem;max-width:88%;">${g.grayboxNotes}</p>
           </div>
         `;
       }
@@ -735,7 +927,6 @@
 
     function renderDetails() {
       const g = GAMES[activeIndex];
-      document.getElementById("specsText").textContent = g.specs;
       document.getElementById("coreLoopText").textContent = g.coreLoop;
       document.getElementById("loopFlow").innerHTML = g.loopSteps
         .map(step => `<span class="loop-pill">${step}</span>`)
@@ -767,6 +958,40 @@
         btn.classList.toggle("active", btn.getAttribute("data-mode") === activeMode);
       });
     }
+
+    function highlightBottom(id) {
+      const el = document.getElementById(id);
+      el.classList.add("highlight");
+      setTimeout(() => el.classList.remove("highlight"), 1400);
+    }
+
+    // --- AMBIENT ARCADE BUTTON PRESSING ANIMATION ---
+    const allButtons = Array.from(document.querySelectorAll(".arc-cap"));
+    setInterval(() => {
+      const btn = allButtons[Math.floor(Math.random() * allButtons.length)];
+      btn.classList.add("pressed");
+      setTimeout(() => btn.classList.remove("pressed"), 190);
+    }, 650);
+
+    // --- LIVE KEYBOARD REACTION FOR JOYSTICKS & BUTTONS ---
+    window.addEventListener("keydown", (e) => {
+      const jl = document.getElementById("joyLeft");
+      const jr = document.getElementById("joyRight");
+      if (e.key === "ArrowLeft" || e.key === "a") jl.style.transform = "rotate(-22deg)";
+      if (e.key === "ArrowRight" || e.key === "d") jl.style.transform = "rotate(22deg)";
+      if (e.key === "ArrowUp" || e.key === "w") jr.style.transform = "rotate(-16deg)";
+      if (e.key === "ArrowDown" || e.key === "s") jr.style.transform = "rotate(16deg)";
+      if (e.key === " ") {
+        const randomBtn = allButtons[Math.floor(Math.random() * allButtons.length)];
+        randomBtn.classList.add("pressed");
+        setTimeout(() => randomBtn.classList.remove("pressed"), 160);
+      }
+    });
+
+    window.addEventListener("keyup", () => {
+      document.getElementById("joyLeft").style.transform = "";
+      document.getElementById("joyRight").style.transform = "";
+    });
 
     selectGame(0);
   </script>
