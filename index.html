@@ -1370,7 +1370,7 @@
 			<nav class="top-nav">
 				<a onclick="openDrawer('about')">About</a>
 				<a onclick="openDrawer('contact')">Contact</a>
-				<a href="resume.pdf" target="_blank" class="btn-resume">Download Resume (PDF)</a>
+				<a href="Raj_Resume.pdf" target="_blank" class="btn-resume">Download Resume (PDF)</a>
 			</nav>
 		</header>
 
@@ -1396,7 +1396,7 @@
 					<button type="button" class="speaker-node speaker-left music-on" id="speakerLeft" onclick="toggleBackgroundMusic()" title="Toggle arcade music"></button>
 					<button type="button" class="speaker-node speaker-right music-on" id="speakerRight" onclick="toggleBackgroundMusic()" title="Toggle arcade music"></button>
 
-					<!-- SMOOTH SLIDING MODE SWITCHER ABOVE THE SCREEN (WATCH GAMEPLAY FIRST, PLAY GAME SECOND) -->
+					<!-- SMOOTH SLIDING MODE SWITCHER ABOVE THE GAME SCREEN (WATCH GAMEPLAY FIRST, PLAY GAME SECOND) -->
 					<div class="above-screen-mode-bar" id="modeBar">
 						<span class="mode-slider-pill"></span>
 						<button type="button" class="mode-btn" data-mode="video" onclick="userSelectMode('video')">Watch Gameplay</button>
@@ -1489,7 +1489,7 @@
 				<div class="drawer-section" id="drawerAboutSection" style="margin-top: 14px;">
 					<h4>About Me</h4>
 					<p class="bio-copy">
-						Game Designer with a Computer Science background and over a year of studio experience, building 2D and 3D gameplay systems, core loops, level layouts, and GDDs across Unity, Google Playground, and Unreal Engine 5 with a focus on responsive controls and clear, fun play.
+						Game Designer & Systems Scripter with a Computer Science background, 1+ years of studio experience, and independent prototyping/shipping experience. Focused on building 2D and 3D gameplay systems, core loops, level pacing, and GDDs in Unity (C#) and Google Playground, with a focus on responsive controls and fun, clear play.
 					</p>
 
 					<div class="matrix-heading">Skills Matrix</div>
@@ -1498,11 +1498,10 @@
 							<div class="matrix-card-title">Engines &amp; Scripting</div>
 							<ul class="matrix-list">
 								<li>Unity 2D / 3D (C#)</li>
-								<li>Google Playground Creation</li>
-								<li>Unreal Engine 5 (Blueprints)</li>
+								<li>Google Playground Creation & WebGL</li>
 								<li>Git / GitHub Version Control</li>
 								<li>Cinemachine &amp; Dynamic Camera</li>
-								<li>WebGL &amp; Mobile Optimization</li>
+								<li>Mobile &amp; Desktop UI Scaling</li>
 							</ul>
 						</div>
 
@@ -1538,11 +1537,11 @@
 							<span>✉️ Email</span>
 							<span>rajkanjariya70@gmail.com</span>
 						</a>
-						<a href="tel:+919999999999" class="drawer-link-btn">
+						<a href="tel:+919762155747" class="drawer-link-btn">
 							<span>📱 Mobile</span>
-							<span>+91 99999 99999</span>
+							<span>+91 97621 55747</span>
 						</a>
-						<a href="https://www.linkedin.com/in/raj-kanjariya" target="_blank" class="drawer-link-btn">
+						<a href="https://www.linkedin.com/in/raj-kanjariya-55b9b7195/" target="_blank" class="drawer-link-btn">
 							<span>💼 LinkedIn</span>
 							<span>View Profile ↗</span>
 						</a>
@@ -1550,9 +1549,13 @@
 							<span>🎮 itch.io</span>
 							<span>Play Builds ↗</span>
 						</a>
-						<a href="https://github.com/RajkanjariyaPortfolio" target="_blank" class="drawer-link-btn">
-							<span>💻 GitHub</span>
-							<span>Repositories ↗</span>
+						<a href="https://playground.google/profile/Rajkanjariya" target="_blank" class="drawer-link-btn">
+							<span>🕹️ Playground</span>
+							<span>Profile ↗</span>
+						</a>
+						<a href="https://rajkanjariyaportfolio.github.io" target="_blank" class="drawer-link-btn">
+							<span>🌐 Portfolio</span>
+							<span>Website ↗</span>
 						</a>
 					</div>
 
@@ -1562,13 +1565,13 @@
 							<button type="button" class="copy-email-btn" id="copyEmailBtn" onclick="copyContactEmail()">📋 COPY EMAIL</button>
 						</div>
 						<p class="contact-note-copy">
-							Available for Junior / Game Designer roles in 2D/3D gameplay systems, level prototyping, core loops, and GDD authoring.
+							Available for Game Designer &amp; Systems Scripter roles across 2D/3D core loops, level pacing, prototyping, and GDD authoring.
 						</p>
 					</div>
 				</div>
 			</div>
 
-			<a href="resume.pdf" target="_blank" class="gdd-cta">📄 DOWNLOAD FULL RESUME (PDF)</a>
+			<a href="Raj_Resume.pdf" target="_blank" class="gdd-cta">📄 DOWNLOAD FULL RESUME (PDF)</a>
 		</aside>
 
 		<script>
@@ -1579,20 +1582,20 @@
 			coverImg: "Spoon Airplane!.png",
 			title: "Spoon Airplane",
 			tags: ["Playground", "Casual 3D"],
-			controls: "Steer & Pitch Through Rings • Hit Boost Gates to Land",
-			concept: "A fun 3D flight game where a spoon-plane glides through the air, passes through rings, and lands on a target spot.",
-			loopSteps: ["Fly & Steer", "Pass Rings", "Land Cleanly"],
+			controls: "Steer & Barrel Roll • Clear Giggle Rings • Feed Bites",
+			concept: "5-world, 9-bite / 100s arcade flight game where a winged spoon weaves past hazards, clears Giggle Rings, and lands bites.",
+			loopSteps: ["Clear Ring", "Dodge & Roll", "Land 9 Bites"],
 			loopDetails: [
-			"Fly & Steer: You guide the spoon-plane smoothly through the air using simple left/right and up/down steering.",
-			"Pass Rings: Flying through rings and speed gates gives you a nice speed boost and builds your run score.",
-			"Land Cleanly: You line up with the landing area and control your speed to touch down right on the target."
+			"Clear Ring: Pass at least one Giggle Ring per flight to unlock feeding and prevent passive/edge loopholes.",
+			"Dodge & Roll: Weave through mealtime hazards with off-center spawns (Flights 2+) and barrel-roll combos.",
+			"Land 9 Bites: Deliver 9 bites within 100s across 3 food courses per world to unlock Spoon Skins."
 			],
-			gddSummary: "How flight speed, ring bonuses, landing accuracy, and controls work across levels.",
+			gddSummary: "Giggle Ring anti-loophole rules, 5 worlds, mid-run save/resume, and Assist Mode.",
 			auraColor: "rgba(56, 189, 248, 0.34)",
 			coverBg: "linear-gradient(135deg, #0c4a6e, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/21228250?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/UFycfsXDo0I",
-			gddUrl: "gdd/spoon-airplane-gdd.pdf"
+			gddUrl: "gdd/Spoon Airplane! - Game Design Document.pdf"
 			},
 			{
 			num: "02",
@@ -1600,20 +1603,20 @@
 			coverImg: "Bull Rampage.png",
 			title: "Bull Rampage",
 			tags: ["Playground", "Casual 3D"],
-			controls: "Steer & Charge • Bump Foes to Steal Power & Score",
-			concept: "A fast 3D arena game where bulls charge around, smash objects, and bump rivals to steal power and grow bigger.",
-			loopSteps: ["Charge & Bump", "Steal Power", "Grow Bigger"],
+			controls: "Steer & Charge • Knock Back Rivals • Claim Crowns",
+			concept: "10-bull, 2-minute arena demolition royale across 3 arenas using knockbacks, 15%–25% power stealing, and 1.0x–1.8x size growth.",
+			loopSteps: ["Charge & Hit", "Steal 15–25%", "Grow & Crown"],
 			loopDetails: [
-			"Charge & Bump: You steer your bull into rivals and arena props with strong pushback instead of instant knockouts.",
-			"Steal Power: Every solid hit takes a share of your rival's power and score and adds it to your own.",
-			"Grow Bigger: Gaining power makes your bull grow larger (up to 1.8x) with wider camera view for bigger hits."
+			"Charge & Hit: Smash rivals and props with knockback tumbles, dizzy recovery, and 1.5s invulnerability.",
+			"Steal 15–25%: Land clean hits to steal a proportional share of rival score and power instead of instant KOs.",
+			"Grow & Crown: Scale from 1.0x to 1.8x with dynamic camera zoom, runaway-leader AI pacing, and Ranks 1–7."
 			],
-			gddSummary: "How bumping, power stealing, bull size growth, and 2-minute arena matches work.",
+			gddSummary: "Knockback economy, 3 arenas, runaway-leader AI rules, Crown ranks, and 7 skins.",
 			auraColor: "rgba(249, 115, 22, 0.32)",
 			coverBg: "linear-gradient(135deg, #7c2d12, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/21201186?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/HWQV9kfvjgA",
-			gddUrl: "gdd/bull-rampage-gdd.pdf"
+			gddUrl: "gdd/Bull Rampage - Game Design Document.pdf"
 			},
 			{
 			num: "03",
@@ -1621,20 +1624,20 @@
 			coverImg: "Gemini_Generated_Image_vi1rbwvi1rbwvi1r.png",
 			title: "Kickback Protocol",
 			tags: ["Unity 2D", "Action"],
-			controls: "Move / Aim • Shoot & Recoil Jump • Swap Weapons",
-			concept: "A 2D action game inside a tall factory where shooting pushes you backward so you can jump gaps and fight enemies.",
-			loopSteps: ["Dodge & Jump", "Watch Heat", "Clear Room"],
+			controls: "Move / Jump • Blast & Recoil • Swap Weapons",
+			concept: "2D sci-fi action platformer pairing directional gun recoil traversal with a dual-weapon heat economy and a 3-phase mech boss.",
+			loopSteps: ["Recoil & Jump", "Manage Heat", "Clear & Boss"],
 			loopDetails: [
-			"Dodge & Jump: You jump and use your gun's pushback kick to hop across gaps and dodge factory hazards.",
-			"Watch Heat: Firing strong shots heats up your weapon, so you switch or cool down before it locks up.",
-			"Clear Room: You defeat enemies and drones in each room to unlock the path to the next area."
+			"Recoil & Jump: Use weapon pushback alongside coyote time and jump buffering to cross gaps and reach ledges.",
+			"Manage Heat: Balance the infinite-ammo Pulse Blaster with the piercing Heavy Laser before a 3.5s overheat lockout.",
+			"Clear & Boss: Outmaneuver Recon Drones, Cyber-Hounds, Troopers, and Shield Enforcers up to the 3-phase mech boss."
 			],
-			gddSummary: "How weapon pushback movement, weapon heat, enemy waves, and level rooms are designed.",
+			gddSummary: "Heat economy math, kinematic 2D feel, squad behaviors, and 3-phase mech boss design.",
 			auraColor: "rgba(99, 102, 241, 0.34)",
 			coverBg: "linear-gradient(135deg, #1e1b4b, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/20279633?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/7cThJUs2RgE",
-			gddUrl: "gdd/kickback-protocol-gdd.pdf"
+			gddUrl: "gdd/Kickback Protocol - Game Design Document .docx.pdf"
 			},
 			{
 			num: "04",
@@ -1642,20 +1645,20 @@
 			coverImg: "Gemini_Generated_Image_57cdud57cdud57cd1.png",
 			title: "Santa Adventure",
 			tags: ["Unity 2D", "Platformer"],
-			controls: "Move / Jump • Switch Boots, Skis & Sleigh",
-			concept: "A snowy 2D platformer where Santa collects stolen gifts by running on foot, skiing down slopes, and riding a sleigh.",
-			loopSteps: ["Collect Gifts", "Switch Mode", "Beat Boss"],
+			controls: "Run, Ski & Sleigh • Grab Lanterns • Dodge Boss",
+			concept: "Multi-stance 2D winter platformer blending on-foot movement, alpine skiing, and a sleigh autorunner against a snowman boss.",
+			loopSteps: ["Switch Stance", "Hit Lanterns", "Stun Boss"],
 			loopDetails: [
-			"Collect Gifts: You run and jump through snowy levels to pick up stolen gifts along the path.",
-			"Switch Mode: You switch between walking on foot, skiing down hills, and riding the sleigh as the terrain changes.",
-			"Beat Boss: You dodge boss attacks, spot safe openings, and defeat the boss to clear the stage."
+			"Switch Stance: Transition smoothly between on-foot platforming, downhill skiing, and sleigh autorunner sections.",
+			"Hit Lanterns: Secure progress through lantern checkpoints and sleigh-part upgrades across snowy stages.",
+			"Stun Boss: Read telegraphed snowman boss attacks to punish vulnerable stun windows."
 			],
-			gddSummary: "How walking, skiing, sleigh riding, gift checkpoints, and boss fights fit together.",
+			gddSummary: "Multi-stance locomotion, sleigh progression, checkpoint flow, and boss telegraphing.",
 			auraColor: "rgba(239, 68, 68, 0.32)",
 			coverBg: "linear-gradient(135deg, #7f1d1d, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/20279326?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/1__4Q3k6bSw",
-			gddUrl: "gdd/santa-adventure-gdd.pdf"
+			gddUrl: "gdd/Santa_Adventure_Game_Design_Document.docx.pdf"
 			},
 			{
 			num: "05",
@@ -1663,20 +1666,20 @@
 			coverImg: "Prompt and Pop.png",
 			title: "Prompt & Pop!",
 			tags: ["Playground", "Puzzle"],
-			controls: "Pick Prompt Chips • Match the Target Picture",
-			concept: "A puzzle game where you pick word chips to build the right prompt and match a target picture—with funny results if you pick wrong.",
-			loopSteps: ["Check Goal", "Pick Chips", "Pop & Score"],
+			controls: "Pick Trait Chips • Tune Creativity • ⚡ GENERATE!",
+			concept: "25-level, 5-stage sci-fi lab puzzle game where trait chips, the Creativity dial, and the Hologram Dome craft inventions or glitches.",
+			loopSteps: ["Read Clue", "Tune & Chip", "Pop in Dome"],
 			loopDetails: [
-			"Check Goal: You look at the target picture to see what style, action, or detail the puzzle wants.",
-			"Pick Chips: You choose word chips to build the prompt—wrong chips cause funny mix-ups instead of harsh game-overs.",
-			"Pop & Score: Once your prompt matches the target, the picture pops cleanly and moves you to the next puzzle."
+			"Read Clue: Solve keyword prompts in Guided Mode or situational riddles in Riddle Mode with zero pre-spoiled highlights.",
+			"Tune & Chip: Select trait chips and adjust Creativity, using one-word hints or the 12s / 2-mistake nudge when stuck.",
+			"Pop in Dome: Hit ⚡ GENERATE! to materialize inventions—or funny glitch outcomes—on separate mode tracks."
 			],
-			gddSummary: "How prompt chips, wrong-guess reactions, hints, and puzzle stages are structured.",
+			gddSummary: "Guided vs. Riddle tracks, 25 lab levels, glitch reactions, and hint pacing.",
 			auraColor: "rgba(236, 72, 153, 0.32)",
 			coverBg: "linear-gradient(135deg, #4c1d95, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/21228297?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/dhGJggy3T1U",
-			gddUrl: "gdd/prompt-and-pop-gdd.pdf"
+			gddUrl: "gdd/Prompt & Pop! - Game Design Document.pdf"
 			},
 			{
 			num: "06",
@@ -1684,20 +1687,20 @@
 			coverImg: "Global Climate Guardian.png",
 			title: "Global Climate Guardian",
 			tags: ["Playground", "Strategy"],
-			controls: "Tap / Click Response Kits • Fix 5 Areas",
-			concept: "An endless strategy game where you send help kits to handle climate trouble, heal five key areas, and upgrade your ship.",
-			loopSteps: ["Send Kits", "Heal Areas", "Upgrade Ship"],
+			controls: "Drag / Tap Kits • Grab +5% Orbs • Restore 5 Spots",
+			concept: "Cozy, timer-free 2D strategy game balancing climate crises (0% → 100%) and restoring 5 island ecosystems across an endless map.",
+			loopSteps: ["Calm Crises", "Restore 5", "Upgrade Hull"],
 			loopDetails: [
-			"Send Kits: You pick the right response kit—like water, sandbags, or clean energy—when trouble pops up.",
-			"Heal Areas: Stabilizing trouble spots helps restore five key areas across the world map.",
-			"Upgrade Ship: You use your progress to upgrade your ship and kits so you can handle tougher waves."
+			"Calm Crises: Read weather cues and deploy 7 geometric colorblind-safe kits with zero cooldown plus +5% Prep Orbs.",
+			"Restore 5: At 100% balance, match 5 visual problem icons with penalty-free 'What & Why' clue bubbles.",
+			"Upgrade Hull: Spend Eco-Stars on 4 ship upgrades, evolving from Rescue Boat to Solar Research Vessel."
 			],
-			gddSummary: "How response kits, five-area healing, ship upgrades, and easy-to-read map icons work.",
+			gddSummary: "Two-phase loop, 7 hazard kits, 5 restoration icons, Meteo-Marc hints, and ship upgrades.",
 			auraColor: "rgba(16, 185, 129, 0.32)",
 			coverBg: "linear-gradient(135deg, #064e3b, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/21228279?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/H6ZI4g0jTUo",
-			gddUrl: "gdd/climate-guardian-gdd.pdf"
+			gddUrl: "gdd/Global Climate Guardian - Game Design Document.pdf"
 			},
 			{
 			num: "07",
@@ -1705,25 +1708,25 @@
 			coverImg: "Solve & Sprint.png",
 			title: "Solve & Sprint",
 			tags: ["Playground", "Platformer"],
-			controls: "Solve Riddles & Jump • Clear Cozy Stages",
-			concept: "A platforming puzzle game where you solve quick riddles and leap across floating islands to unlock new worlds.",
-			loopSteps: ["Read Riddle", "Pick Answer", "Leap Ahead"],
+			controls: "Pick 2×2 Answer • Dash Boost • Collect Trophies",
+			concept: "Calm, timer-free storybook runner across 30 worlds and 4 modes (Math, English, Science, Mix All) for Ages 5–7 and Ages 8–10.",
+			loopSteps: ["Solve 6 Qs", "Sprint Boost", "Win Trophy"],
 			loopDetails: [
-			"Read Riddle: You check the prompt or clue at the start of the stage to see what answer is needed.",
-			"Pick Answer: You choose the right solution to clear hazards and keep your momentum going.",
-			"Leap Ahead: Crossing the gap advances you through stages toward unlocking the next world."
+			"Solve 6 Qs: Answer 6 questions per stage (max 2 per category, zero repeats) with 'Try again!'—no timers or lives.",
+			"Sprint Boost: Chain right answers for Dash / Sprint Boost streaks, aided by 48–56px icons and a 6s hint pulse.",
+			"Win Trophy: Claim stage goal props (under 65–75% player height) for the 30-Item Trophy Collection and 4-card save."
 			],
-			gddSummary: "How riddle prompts, stage pacing, platform jumps, and progression work.",
+			gddSummary: "30 storybook worlds, age-tiered Math/English/Science rules, 4-card resume, and 60 FPS tuning.",
 			auraColor: "rgba(245, 158, 11, 0.32)",
 			coverBg: "linear-gradient(135deg, #78350f, #0f172a)",
 			embedUrl: "https://itch.io/embed-upload/21228183?color=060a13",
 			videoUrl: "https://www.youtube.com/embed/SWtbJf4hY5A",
-			gddUrl: "gdd/solve-and-sprint-gdd.pdf"
+			gddUrl: "gdd/Solve & Sprint! - Game Design Document.pdf"
 			}
 			];
 
 			let activeIndex = 0;
-			let activeMode = "play";
+			let activeMode = "video";
 			let activeStepIdx = 0;
 			let isFirstLoad = true;
 			let gameBooted = false;
@@ -2124,7 +2127,7 @@
 
 			renderCoreLoop();
 
-			document.getElementById("gddLink").href = g.gddUrl;
+			document.getElementById("gddLink").href = encodeURI(g.gddUrl);
 			triggerEjectAnimation();
 			}
 
@@ -2156,7 +2159,7 @@
 			if (!isFirstLoad) playArcadeButtonSfx(index);
 			gameBooted = false;
 			activeIndex = index;
-			activeMode = "play";
+			activeMode = "video";
 			updateAboveScreenButtons();
 			renderCartridges();
 			renderScreen();
